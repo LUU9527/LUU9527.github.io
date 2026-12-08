@@ -1,0 +1,332 @@
+/* ============================================================
+   Contact / 联系 — Chinese-primary, English-secondary
+   ============================================================ */
+:root{
+  --paper:#f4f0e7;
+  --ink:#f3efe6;
+  --muted:#c2c2c8;
+  --line:rgba(243,239,230,.16);
+  --bg:#08070b;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body.contact-page{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Geist","MiSans CJK","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.contact-bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+  background:
+    radial-gradient(80% 58% at 50% -10%,rgba(54,83,139,.62),rgba(22,31,53,.28) 46%,transparent 72%),
+    radial-gradient(68% 52% at 50% 112%,rgba(117,48,25,.48),rgba(54,24,16,.2) 48%,transparent 74%),
+    #08070b;
+}
+.contact-bg::before{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  background:
+    radial-gradient(38% 36% at 25% 28%,rgba(58,98,169,.22),transparent 70%),
+    radial-gradient(36% 34% at 78% 72%,rgba(179,78,37,.16),transparent 70%);
+  filter:blur(38px);
+  animation:contact-breathe 18s ease-in-out infinite alternate;
+}
+.contact-bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  mix-blend-mode:soft-light;
+}
+@keyframes contact-breathe{
+  from{transform:translate3d(-1.5%,0,0) scale(1)}
+  to{transform:translate3d(1.5%,-1%,0) scale(1.04)}
+}
+
+.contact-header{
+  position:fixed;
+  inset:0 0 auto;
+  z-index:20;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:28px;
+  padding:22px 32px 30px;
+  background:linear-gradient(to bottom,rgba(8,7,11,.92),rgba(8,7,11,.45) 58%,transparent);
+}
+.contact-brand{
+  display:inline-flex;
+  flex-direction:column;
+  color:var(--ink);
+  text-decoration:none;
+  line-height:.8;
+  letter-spacing:-.045em;
+}
+.contact-brand strong{
+  font-family:"Geist","MiSans CJK",sans-serif;
+  font-size:clamp(38px,4.2vw,58px);
+  font-weight:700;
+}
+.contact-brand small{
+  font-family:"Geist Mono","MiSans CJK",monospace;
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:9px;
+}
+.contact-nav{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  padding-top:9px;
+  font-family:"Geist Mono","MiSans CJK",monospace;
+  font-size:10px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.contact-nav a{
+  color:inherit;
+  text-decoration:none;
+  opacity:.92;
+  transition:opacity .25s ease;
+}
+.contact-nav a:hover,.contact-nav a.is-current{opacity:1}
+.contact-nav a.is-current{text-decoration:underline;text-underline-offset:5px}
+.contact-nav sup{font-size:8px;opacity:.9;margin-left:1px}
+.contact-nav .start{
+  margin-left:8px;
+  padding:8px 10px;
+  border:1px solid rgba(243,239,230,.5);
+  opacity:1;
+  cursor:default;
+}
+
+.contact-main{
+  position:relative;
+  z-index:1;
+  width:min(1240px,100%);
+  margin:0 auto;
+  padding:180px 32px 92px;
+}
+.contact-eyebrow{
+  margin:0 0 24px;
+  font-family:"Geist Mono","MiSans CJK",monospace;
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.contact-title{
+  margin:0;
+  max-width:980px;
+  font-family:"Geist","MiSans CJK",sans-serif;
+  font-size:clamp(48px,7.2vw,96px);
+  font-weight:600;
+  line-height:1.02;
+  letter-spacing:-.045em;
+  color:var(--ink);
+}
+.contact-title em{
+  display:block;
+  font-style:normal;
+  color:#b9b9bf;
+}
+.contact-lead{
+  margin:28px 0 0;
+  max-width:460px;
+  font-size:14px;
+  line-height:1.65;
+  color:#c8c8cd;
+}
+.contact-lead span{
+  display:block;
+  margin-top:7px;
+  font-family:"Geist Mono","MiSans CJK",monospace;
+  font-size:9px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#a9a9b0;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 360px;
+  gap:clamp(40px,7vw,96px);
+  align-items:start;
+  margin-top:clamp(56px,8vw,98px);
+  padding-top:34px;
+  border-top:1px solid var(--line);
+}
+.contact-info{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px 52px;
+  align-content:start;
+}
+.contact-item{
+  min-width:0;
+  padding-bottom:15px;
+  border-bottom:1px solid var(--line);
+}
+.contact-item--wide{grid-column:1 / -1}
+.contact-label{
+  display:block;
+  margin-bottom:11px;
+  font-family:"Geist Mono","MiSans CJK",monospace;
+  font-size:9px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:#b2b2b8;
+}
+.contact-value{
+  display:inline-block;
+  max-width:100%;
+  color:var(--ink);
+  text-decoration:none;
+  font-family:"Geist","MiSans CJK",sans-serif;
+  font-size:clamp(19px,2.1vw,30px);
+  font-weight:500;
+  letter-spacing:-.02em;
+  line-height:1.3;
+  overflow-wrap:anywhere;
+  transition:color .25s ease;
+}
+a.contact-value:hover{color:#e7e7ea}
+.contact-value--address{font-size:clamp(20px,2.1vw,30px)}
+.contact-note{
+  margin:24px 0 0;
+  max-width:440px;
+  font-size:12px;
+  line-height:1.7;
+  color:#b6b6bc;
+}
+.contact-note b{font-weight:500;color:#dcdce0}
+
+.contact-wechat{
+  display:block;
+  width:260px;
+  max-width:260px;
+  height:auto;
+  justify-self:end;
+  align-self:start;
+  margin-top:-10px;
+  opacity:.7;
+  filter:drop-shadow(0 18px 38px rgba(0,0,0,.4));
+}
+
+.wechat-card{
+  width:100%;
+  max-width:360px;
+  justify-self:end;
+  padding:16px 16px 18px;
+  background:var(--paper);
+  color:#111;
+  box-shadow:0 28px 70px -35px rgba(0,0,0,.9);
+}
+.wechat-card__top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(17,17,17,.18);
+  font-family:"Geist Mono","MiSans CJK",monospace;
+  font-size:9px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.wechat-card__top span:last-child{color:#777}
+.wechat-card img{
+  display:block;
+  width:100%;
+  height:auto;
+  margin:14px 0 14px;
+  background:#fff;
+}
+.wechat-card__text{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+}
+.wechat-card__text strong{
+  font-family:"Geist","MiSans CJK",sans-serif;
+  font-size:20px;
+  font-weight:500;
+  letter-spacing:-.02em;
+}
+.wechat-card__text small{
+  font-family:"Geist Mono","MiSans CJK",monospace;
+  font-size:8px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#a9a9b0;
+  text-align:right;
+  line-height:1.5;
+}
+
+.contact-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  margin-top:clamp(70px,9vw,120px);
+  padding:18px 0 34px;
+  border-top:1px solid var(--line);
+  font-family:"Geist Mono","MiSans CJK",monospace;
+  font-size:9px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#a9a9b0;
+}
+.contact-footer nav{display:flex;gap:16px}
+.contact-footer a{color:inherit;text-decoration:none}
+.contact-footer a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .contact-wechat{justify-self:start;width:260px;max-width:260px;margin-top:0}
+  .wechat-card{justify-self:start}
+}
+@media (max-width:760px){
+  .contact-header{padding:14px 16px 22px;align-items:flex-start}
+  .contact-brand strong{font-size:34px}
+  .contact-brand small{display:none}
+  .contact-nav{gap:11px;font-size:8px;padding-top:5px}
+  .contact-nav .start{display:none}
+  .contact-nav sup{display:none}
+  .contact-main{padding:108px 16px 70px}
+  .contact-eyebrow{margin-bottom:18px;font-size:9px}
+  .contact-title{font-size:clamp(42px,12.5vw,58px);letter-spacing:-.035em}
+  .contact-lead{margin-top:20px;font-size:12px}
+  .contact-grid{grid-template-columns:1fr;gap:40px;margin-top:48px;padding-top:26px}
+  .contact-info{gap:22px 26px}
+  .contact-item{padding-bottom:12px}
+  .contact-label{font-size:8px;margin-bottom:8px}
+  .contact-value{font-size:clamp(14px,4.2vw,18px)}
+  .contact-item:nth-child(2) .contact-value{overflow-wrap:normal;word-break:normal}
+  .contact-value--address{font-size:20px}
+  .contact-note{font-size:11px}
+  .wechat-card{justify-self:stretch;max-width:100%}
+  .wechat-card img{max-width:100%}
+  .contact-wechat{justify-self:start;width:240px;max-width:240px}
+  .contact-footer{align-items:flex-start;flex-direction:column;gap:12px;margin-top:58px;padding-bottom:78px;font-size:8px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .contact-bg::before{animation:none}
+}
