@@ -59,11 +59,11 @@ window.PROJECTS = {
     "year": "2025",
     "category": "PRODUCT",
     "video": null,
-    "poster": "/__projects/sorrel-audio/images/01.jpg",
+    "poster": "/__projects/sorrel-audio/images/01-cover.jpg",
     "flow": [
       {
         "type": "image",
-        "src": "/__projects/sorrel-audio/images/01.jpg",
+        "src": "/__projects/sorrel-audio/images/01-cover.jpg",
         "alt": "木制蓝牙耳机 详情 01"
       },
       {
