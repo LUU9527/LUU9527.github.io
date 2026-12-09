@@ -95,7 +95,7 @@
 
   var style = document.createElement('style');
   style.textContent =
-    '[data-site-credit-inline]{display:block;margin:6px 0 0 4px;font-family:"Geist Mono","Geist Mono Placeholder",monospace;' +
+    '[data-framer-name=\"Work Strip\"] div[aria-live=\"polite\"]{display:none!important}' +'[data-site-credit-inline]{display:block;margin:6px 0 0 4px;font-family:"Geist Mono","Geist Mono Placeholder",monospace;' +
       'font-size:11px;line-height:1.3;letter-spacing:.02em;color:#b9b5c2;text-transform:none!important;white-space:nowrap}' +
     '[data-site-credit-inline] p{margin:0;font:inherit;letter-spacing:inherit;text-transform:none!important}' +
     '@media (min-width:1200px){' +
